@@ -1,0 +1,1387 @@
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+    /* Dark theme (default) - deep ink, not pure black/purple */
+    --bg-color: #15171f;
+    --surface-color: #1e212c;
+    --surface-alt: rgba(255,255,255,0.045);
+    --primary-color: #e0894a;      /* warm terracotta - primary accent */
+    --primary-strong: #f0a166;     /* lighter terracotta for hover/emphasis */
+    --secondary-color: #4f9d8f;    /* muted sage-teal - secondary accent */
+    --text-main: #f3ede4;
+    --text-muted: #a39a8f;
+    --success: #4f9d8f;
+    --error: #e0656b;
+    --divider: #2c2f3a;
+    --border-muted: #454a58;
+    --shadow-color: rgba(0,0,0,0.35);
+
+    /* Typography */
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* Type scale */
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.8125rem;
+    --fs-base: 0.9375rem;
+    --fs-md: 1.0625rem;
+    --fs-lg: 1.375rem;
+    --fs-xl: 1.75rem;
+    --fs-2xl: 2.125rem;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+}
+
+[data-theme="light"] {
+    --bg-color: #faf6f0;
+    --surface-color: #ffffff;
+    --surface-alt: rgba(50,40,25,0.035);
+    --primary-color: #b85c2a;
+    --primary-strong: #9c4c22;
+    --secondary-color: #2f7d6a;
+    --text-main: #241f1a;
+    --text-muted: #6b6259;
+    --success: #2f7d6a;
+    --error: #b8434a;
+    --divider: #ece3d4;
+    --border-muted: #d6cdbe;
+    --shadow-color: rgba(80,60,30,0.12);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    font-size: var(--fs-base);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#app {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+header h2 {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.theme-toggle-btn {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-muted);
+    color: var(--text-main);
+    font-size: var(--fs-md);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* ============================================================
+   LESSON HEADER / CONTROLS
+   ============================================================ */
+#lesson-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.lesson-sub-text {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.lesson-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    background-color: var(--surface-color);
+    padding: 10px;
+    border-radius: var(--radius-md);
+}
+
+.nav-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--fs-base);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-btn:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--primary-color) 12%, transparent);
+}
+
+.nav-btn:disabled {
+    border-color: var(--border-muted);
+    color: var(--border-muted);
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   BOTTOM NAVIGATION (footer tab bar)
+   ============================================================ */
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    background-color: var(--surface-color);
+    border-top: 1px solid var(--divider);
+    box-shadow: 0 -4px 16px var(--shadow-color);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.bottom-nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 9px 4px 8px;
+    background: none;
+    border: none;
+    border-top: 2px solid transparent;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.bottom-nav-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.bottom-nav-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.bottom-nav-btn.active {
+    color: var(--primary-color);
+    border-top-color: var(--primary-color);
+}
+
+.bottom-nav-btn.active .bottom-nav-icon {
+    transform: translateY(-1px);
+}
+
+.bottom-nav-btn:active .bottom-nav-icon {
+    transform: scale(0.88);
+}
+
+/* Reserve space above the fixed footer so content never hides behind it */
+#app {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0));
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* ============================================================
+   VAULT / PROFILE PLACEHOLDER (temporary, pre-build-out)
+   ============================================================ */
+.vault-placeholder {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.vault-placeholder-icon {
+    font-size: 2.75rem;
+    margin-bottom: 14px;
+}
+
+.vault-placeholder h3 {
+    margin: 0 0 10px;
+}
+
+.vault-placeholder p {
+    margin: 0 auto 6px;
+    max-width: 320px;
+    font-size: var(--fs-base);
+}
+
+.vault-placeholder-note {
+    font-size: var(--fs-sm);
+    font-style: italic;
+    opacity: 0.75;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+/* ============================================================
+   WORD CARDS (Learn tab) - journal/dictionary-entry feel
+   ============================================================ */
+.word-card {
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--primary-color);
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px var(--shadow-color);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.word-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--divider);
+    padding-bottom: 12px;
+}
+
+.english-word {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.01em;
+}
+
+.pos-tag {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border-muted);
+    border-radius: 20px;
+    padding: 2px 8px;
+    margin-left: 8px;
+    vertical-align: middle;
+    position: relative;
+    top: -2px;
+}
+
+.bookmark-lesson-tag {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.audio-btn {
+    background: none;
+    border: none;
+    font-size: var(--fs-lg);
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--primary-color) 10%, transparent);
+}
+
+.audio-btn:active {
+    transform: scale(0.9);
+}
+
+.pronunciation {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 4px;
+}
+
+.meaning {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.sentence-box {
+    background-color: var(--surface-alt);
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    margin-top: 10px;
+}
+
+.sentence-en {
+    font-weight: 500;
+}
+
+.sentence-hi {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    margin-top: 4px;
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+.search-bar-wrap {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.search-bar-wrap #search-input {
+    margin-bottom: 0;
+    padding-right: 44px;
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: var(--fs-md);
+    cursor: pointer;
+    padding: 6px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 20px;
+    background-color: var(--surface-color);
+    border: 2px solid var(--divider);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-base);
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.search-result-item {
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.search-result-item:hover {
+    border-color: var(--primary-color);
+}
+
+#search-results:not(:empty) {
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   SHARED: bookmark / quiz elements
+   ============================================================ */
+.quiz-question {
+    font-size: var(--fs-md);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.bookmark-btn {
+    background: none;
+    border: none;
+    font-size: var(--fs-lg);
+    cursor: pointer;
+    padding: 5px 8px;
+    line-height: 1;
+}
+
+/* Game category accordion (category selector for free-play sessions) */
+.game-category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.game-cat-row {
+    background-color: var(--surface-color);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+}
+
+.game-cat-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.game-cat-expand-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-family: var(--font-body);
+    cursor: pointer;
+    padding: 4px 0;
+    min-width: 0;
+}
+
+.game-cat-title {
+    flex: 1;
+    text-align: left;
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game-cat-count {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.game-cat-select-all {
+    flex-shrink: 0;
+    background-color: color-mix(in srgb, var(--primary-color) 12%, transparent);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: var(--radius-sm);
+    padding: 5px 10px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.game-cat-select-all.selected {
+    background-color: var(--primary-color);
+    color: #14130f;
+}
+
+.game-lesson-chip-wrap {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
+}
+
+.game-lesson-chip {
+    min-width: 34px;
+    padding: 6px 8px;
+    background-color: var(--surface-alt);
+    color: var(--text-main);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.game-lesson-chip.selected {
+    background-color: var(--primary-color);
+    color: #14130f;
+    border-color: var(--primary-color);
+}
+
+.wrong-item {
+    background-color: color-mix(in srgb, var(--error) 10%, transparent);
+    border-left: 4px solid var(--error);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: var(--radius-sm);
+}
+
+.wrong-item-word {
+    font-weight: 700;
+    font-size: var(--fs-md);
+    color: var(--error);
+}
+
+.wrong-item-lesson {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: normal;
+}
+
+.wrong-item-answer {
+    font-size: var(--fs-sm);
+    color: var(--text-main);
+    margin-top: 4px;
+}
+
+.game-summary-missed-title {
+    color: var(--error);
+    margin: 0 0 10px;
+}
+
+.game-summary-perfect {
+    color: var(--success);
+    margin: 0;
+    text-align: center;
+}
+
+.game-summary-wrong-list {
+    text-align: left;
+}
+
+/* ============================================================
+   GAME SECTION - distinct "quiz" identity (secondary accent,
+   sharper corners, top ribbon) so it reads differently from
+   the Learn tab's journal cards
+   ============================================================ */
+.mini-btn {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-muted);
+    padding: 5px 12px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 6px;
+}
+
+.mini-btn:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.game-mistake-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--surface-color);
+    border-left: 4px solid var(--error);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.mistake-bank-hint {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 2px;
+}
+
+.game-select-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.game-start-btn {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    color: #14130f;
+    transition: 0.2s;
+}
+
+.game-start-btn:disabled {
+    background: var(--divider);
+    color: #8a8a8a;
+    cursor: not-allowed;
+}
+
+.audio-btn-small {
+    background: none;
+    border: none;
+    font-size: var(--fs-base);
+    cursor: pointer;
+    padding: 2px 6px;
+    vertical-align: middle;
+}
+
+/* Session length / mode picker */
+.choice-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.choice-btn {
+    flex: 1;
+    min-width: 70px;
+    background-color: var(--surface-color);
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+    padding: 12px 10px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.choice-btn:hover {
+    background-color: color-mix(in srgb, var(--secondary-color) 12%, transparent);
+}
+
+.choice-btn.selected {
+    background-color: var(--secondary-color);
+    color: #0f1a17;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--secondary-color) 45%, transparent);
+}
+
+.history-item {
+    background-color: var(--surface-color);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+}
+
+.history-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+}
+
+.history-mode {
+    color: var(--secondary-color);
+    font-size: var(--fs-sm);
+}
+
+.history-score {
+    color: var(--success);
+}
+
+.history-date {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ============================================================
+   LEARN: SLIDING PAGE STACK (categories -> lessons -> word list)
+   ============================================================ */
+.learn-pages {
+    position: relative;
+}
+
+.learn-page {
+    display: none;
+    width: 100%;
+}
+
+.learn-page.active {
+    display: block;
+}
+
+.page-back-btn {
+    margin-bottom: 14px;
+}
+
+/* Continue-where-you-left-off card (categories page) */
+.continue-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, color-mix(in srgb, var(--primary-color) 18%, var(--surface-color)), var(--surface-color));
+    border: 1px solid var(--primary-color);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.continue-card:hover {
+    box-shadow: 0 4px 14px var(--shadow-color);
+}
+
+.continue-card-label {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.continue-card-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.continue-card-arrow {
+    font-size: var(--fs-lg);
+    color: var(--primary-color);
+}
+
+/* Category cards (categories page) - whole card opens the category detail */
+.category-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px var(--shadow-color);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.category-card:hover {
+    box-shadow: 0 4px 14px var(--shadow-color);
+    transform: translateY(-1px);
+}
+
+.category-card-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.category-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.category-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+}
+
+.category-sub {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.category-quiz-icon-btn {
+    background-color: color-mix(in srgb, var(--secondary-color) 15%, transparent);
+    border: 1px solid var(--secondary-color);
+    color: var(--secondary-color);
+    font-size: var(--fs-md);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.category-card-status {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.category-progress-track {
+    width: 100%;
+    max-width: 160px;
+    height: 4px;
+    border-radius: 4px;
+    background-color: var(--divider);
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.category-progress-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 4px;
+    transition: width 0.3s;
+}
+
+/* Category detail page: header + quiz-all + lesson rows */
+.category-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.category-detail-header .category-icon {
+    font-size: 2.2rem;
+}
+
+.category-detail-header .category-title {
+    font-size: var(--fs-lg);
+}
+
+.category-quiz-all-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    color: #14130f;
+}
+
+.category-quiz-all-btn:disabled {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.category-lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Lesson rows: status + title + preview toggle, expandable preview, start/review button */
+.lesson-row {
+    background-color: var(--surface-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    transition: border-color 0.2s;
+}
+
+.lesson-row.is-complete {
+    border-left-color: var(--success);
+}
+
+.lesson-row-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lesson-row-status {
+    font-size: var(--fs-md);
+    flex-shrink: 0;
+}
+
+.lesson-row-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.lesson-row-title {
+    font-weight: 700;
+    font-size: var(--fs-base);
+}
+
+.lesson-row-sub {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.lesson-preview-toggle {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    padding: 6px 8px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.lesson-preview-toggle.is-open {
+    transform: rotate(180deg);
+}
+
+.lesson-preview-panel {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lesson-preview-word {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--fs-sm);
+    padding: 2px 0;
+}
+
+.lpw-word {
+    font-weight: 700;
+}
+
+.lpw-meaning {
+    color: var(--text-muted);
+}
+
+.lesson-row-start-btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    background-color: color-mix(in srgb, var(--primary-color) 15%, transparent);
+    color: var(--primary-color);
+}
+
+.lesson-row.is-complete .lesson-row-start-btn {
+    background-color: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
+}
+
+.jump-highlight {
+    animation: jumpPulse 2s ease;
+}
+
+@keyframes jumpPulse {
+    0% { background-color: color-mix(in srgb, var(--success) 25%, transparent); }
+    100% { background-color: transparent; }
+}
+
+/* ============================================================
+   ONBOARDING OVERLAY (first-time visitors)
+   ============================================================ */
+.onboarding-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.onboarding-card {
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    border-top: 4px solid var(--primary-color);
+    padding: 24px 22px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.onboarding-card h3 {
+    margin: 0 0 12px 0;
+    font-size: var(--fs-xl);
+}
+
+.onboarding-card p {
+    font-size: var(--fs-base);
+    margin: 0 0 12px 0;
+    color: var(--text-main);
+}
+
+.onboarding-dismiss {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    font-size: var(--fs-md);
+}
+
+/* ============================================================
+   TOAST (brief feedback, e.g. audio errors)
+   ============================================================ */
+.app-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 20px);
+    background-color: var(--surface-color);
+    color: var(--text-main);
+    border: 1px solid var(--border-muted);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: var(--fs-sm);
+    box-shadow: 0 6px 20px var(--shadow-color);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 1100;
+    max-width: 90%;
+    text-align: center;
+}
+
+.app-toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ============================================================
+   LESSON FLOW (intro cards, drills, letter bubbles, summary)
+   ============================================================ */
+.lesson-flow-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.lesson-flow-quit {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: var(--fs-lg);
+    cursor: pointer;
+    padding: 4px 6px;
+    flex-shrink: 0;
+}
+
+.lesson-flow-progress-outer {
+    flex: 1;
+    height: 8px;
+    border-radius: 8px;
+    background-color: var(--divider);
+    overflow: hidden;
+}
+
+.lesson-flow-progress-inner {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    border-radius: 8px;
+    transition: width 0.3s ease;
+}
+
+.lesson-flow-counter {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    font-weight: 700;
+    flex-shrink: 0;
+    min-width: 40px;
+    text-align: right;
+}
+
+/* Intro card (Stage 1) */
+.intro-card {
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 4px 14px var(--shadow-color);
+    animation: introCardIn 0.25s ease;
+}
+
+@keyframes introCardIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-card-top {
+    margin-bottom: 14px;
+}
+
+.intro-card .english-word {
+    font-size: var(--fs-2xl);
+}
+
+.intro-audio-btn {
+    font-size: 1.6rem;
+    margin: 6px 0 10px;
+}
+
+.intro-card .pronunciation {
+    font-size: var(--fs-base);
+    margin-bottom: 14px;
+}
+
+.intro-card .meaning {
+    font-size: var(--fs-xl);
+    margin-bottom: 16px;
+}
+
+.intro-card .sentence-box {
+    text-align: left;
+}
+
+/* Drill cards (Stage 2) */
+.drill-card {
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 4px 14px var(--shadow-color);
+    animation: introCardIn 0.25s ease;
+}
+
+.drill-label {
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+}
+
+.drill-prompt-word {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.drill-prompt-word .english-word {
+    font-size: var(--fs-xl);
+}
+
+.drill-prompt-meaning {
+    margin-bottom: 6px;
+}
+
+.drill-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.drill-option-btn {
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--divider);
+    background-color: var(--surface-alt);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+    text-align: left;
+}
+
+.drill-option-btn:disabled {
+    cursor: default;
+}
+
+.drill-option-btn.correct {
+    border-color: var(--success);
+    background-color: color-mix(in srgb, var(--success) 18%, transparent);
+    color: var(--success);
+}
+
+.drill-option-btn.wrong {
+    border-color: var(--error);
+    background-color: color-mix(in srgb, var(--error) 18%, transparent);
+    color: var(--error);
+}
+
+.drill-reveal {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.drill-feedback {
+    margin-top: 16px;
+    font-weight: 700;
+}
+
+.feedback-correct { color: var(--success); }
+.feedback-wrong { color: var(--error); }
+
+/* Letter bubbles (dictation drill) */
+.dictation-audio-btn {
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+}
+
+.bubble-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 24px;
+}
+
+.bubble-slot {
+    width: 38px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border-muted);
+    background-color: var(--surface-alt);
+    color: var(--text-main);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bubble-slot:disabled {
+    cursor: default;
+}
+
+.bubble-slot.filled {
+    border-color: var(--primary-color);
+    background-color: color-mix(in srgb, var(--primary-color) 12%, transparent);
+}
+
+.bubble-slot.wrong {
+    border-color: var(--error);
+    background-color: color-mix(in srgb, var(--error) 14%, transparent);
+    color: var(--error);
+}
+
+.bubble-pool {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.letter-bubble {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--primary-color);
+    color: #14130f;
+    font-size: var(--fs-base);
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+}
+
+.letter-bubble:active {
+    transform: scale(0.9);
+}
+
+.letter-bubble.placed {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Flow action button (Next / Continue / Done) */
+.flow-primary-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    font-family: var(--font-body);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+    color: #14130f;
+}
+
+.flow-primary-btn:active {
+    transform: scale(0.98);
+}
+
+/* Summary (Stage 4) */
+.summary-card {
+    text-align: center;
+    padding: 10px 4px;
+}
+
+.summary-emoji {
+    font-size: 3rem;
+    margin-bottom: 6px;
+}
+
+.summary-accuracy {
+    margin: 0 0 4px;
+}
+
+.summary-streak {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--primary-color) 15%, transparent);
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: var(--fs-sm);
+}
+
+.summary-word-list {
+    margin-top: 22px;
+    text-align: left;
+    background-color: var(--surface-color);
+    border-radius: var(--radius-md);
+    padding: 6px 16px;
+}
+
+.summary-word-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--divider);
+    font-weight: 600;
+}
+
+.summary-word-row:last-child {
+    border-bottom: none;
+}

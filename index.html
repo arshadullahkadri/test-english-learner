@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>English Learner - Lesson by Lesson</title>
+
+    <!-- PWA: manifest + theme -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#15171f">
+
+    <!-- iOS install support (Safari ignores manifest for some of this) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="English Learner">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Android/Chrome install icon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+    <!-- Main App Header -->
+    <header>
+        <h2 style="margin:0;">📚 English Learner</h2>
+        <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Switch to light theme">☀️</button>
+    </header>
+
+    <!-- Persistent Search Bar - shown only on Learn and Vault tabs (toggled in JS) -->
+    <div class="search-bar-wrap" id="search-bar-wrap">
+        <input type="text" id="search-input" placeholder="Search across all lessons..." onkeyup="performSearch()" onkeydown="handleSearchKeydown(event)" aria-label="Search words">
+        <button id="search-clear-btn" class="search-clear-btn" onclick="clearSearch()" style="display:none;" aria-label="Clear search">✕</button>
+    </div>
+    <div id="search-results"></div>
+
+    <!-- Learn Section -->
+    <div id="learn-section" class="content-section active">
+
+        <div id="learn-pages" class="learn-pages">
+
+            <!-- PAGE 1: Category grid -->
+            <div id="page-categories" class="learn-page active">
+                <div id="continue-card-wrap"></div>
+                <div id="category-list"></div>
+            </div>
+
+            <!-- PAGE 2: Category detail - list of lessons in this category -->
+            <div id="page-category-detail" class="learn-page">
+                <button class="mini-btn page-back-btn" onclick="goToCategories()">← Categories</button>
+
+                <div class="category-detail-header">
+                    <span id="category-detail-icon" class="category-icon"></span>
+                    <div>
+                        <div id="category-detail-title" class="category-title"></div>
+                        <div id="category-detail-sub" class="category-sub"></div>
+                    </div>
+                </div>
+
+                <button class="category-quiz-all-btn" onclick="quizCategory(currentCategoryId)" disabled title="Coming once category story-tests are built">📖 Test This Category (coming soon)</button>
+
+                <div id="category-lesson-list" class="category-lesson-list"></div>
+            </div>
+
+            <!-- PAGE 3: Lesson Flow - intro cards, drills, then summary -->
+            <div id="page-lesson" class="learn-page">
+                <div class="lesson-flow-topbar">
+                    <button class="lesson-flow-quit" onclick="quitFlow()" aria-label="Exit lesson">✕</button>
+                    <div class="lesson-flow-progress-outer"><div class="lesson-flow-progress-inner" id="lesson-flow-progress-inner"></div></div>
+                    <span class="lesson-flow-counter" id="lesson-flow-counter"></span>
+                </div>
+                <div id="lesson-flow-stage"></div>
+                <div id="lesson-flow-action"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Game Section -->
+    <div id="game-section" class="content-section">
+
+        <!-- Game Setup View -->
+        <div id="game-setup-view">
+            <div style="text-align: center; margin-bottom: 15px;">
+                <h3 style="margin: 0;">🎮 Vocabulary Game</h3>
+                <p style="color: var(--text-muted); margin-top: 5px;">Pick any lessons you like and test yourself. Your mistakes are saved so you can master them later.</p>
+            </div>
+
+            <!-- Mistake Bank quick-start card (only shows if there are saved mistakes) -->
+            <div id="mistake-bank-card" class="game-mistake-card" style="display: none;">
+                <div>
+                    <div style="font-weight: bold; color: var(--error);">🧠 Mistake Bank</div>
+                    <div id="mistake-bank-count" style="font-size: 13px; color: var(--text-muted);"></div>
+                    <div class="mistake-bank-hint">Auto-saved from wrong answers in Game mode</div>
+                </div>
+                <button class="nav-btn" style="border-color: var(--error); color: var(--error); white-space: nowrap;" onclick="startMistakeGame()">Practice Now</button>
+            </div>
+
+            <div class="game-select-header">
+                <h4 style="margin: 0;">Select Categories or Lessons</h4>
+                <div>
+                    <button class="mini-btn" onclick="selectAllLessons()">All</button>
+                    <button class="mini-btn" onclick="clearLessonSelection()">Clear</button>
+                </div>
+            </div>
+            <div id="game-category-list" class="game-category-list"></div>
+
+            <div class="game-select-header" style="margin-top: 20px;">
+                <h4 style="margin: 0;">Session Length (words)</h4>
+            </div>
+            <div class="choice-row" id="game-length-options">
+                <button class="choice-btn selected" data-length="10" onclick="setSessionLength(10, this)">10</button>
+                <button class="choice-btn" data-length="20" onclick="setSessionLength(20, this)">20</button>
+                <button class="choice-btn" data-length="30" onclick="setSessionLength(30, this)">30</button>
+                <button class="choice-btn" data-length="all" onclick="setSessionLength('all', this)">All</button>
+            </div>
+
+            <button id="game-start-btn" class="game-start-btn" onclick="startGame()" disabled>Select Lessons to Start ▶</button>
+
+            <button class="nav-btn" style="width: 100%; margin-top: 15px;" onclick="toggleGameReport()">📊 My Report</button>
+
+            <!-- Report / History view -->
+            <div id="game-report-view" style="display: none; margin-top: 15px;">
+                <div id="game-history-list"></div>
+                <button class="nav-btn" style="width: 100%; margin-top: 10px; border-color: var(--error); color: var(--error);" onclick="clearGameHistory()">Clear History</button>
+            </div>
+        </div>
+
+        <!-- Active Game View: reuses the same flow-engine markup pattern as Learn's lesson flow -->
+        <div id="game-active-view" style="display: none;">
+            <div class="lesson-flow-topbar">
+                <button class="lesson-flow-quit" onclick="quitFlow()" aria-label="Exit game">✕</button>
+                <div class="lesson-flow-progress-outer"><div class="lesson-flow-progress-inner" id="game-flow-progress-inner"></div></div>
+                <span class="lesson-flow-counter" id="game-flow-counter"></span>
+            </div>
+            <div id="game-flow-stage"></div>
+            <div id="game-flow-action"></div>
+        </div>
+
+    </div>
+
+    <!-- Vault Section -->
+    <div id="vault-section" class="content-section">
+        <div class="vault-placeholder">
+            <div class="vault-placeholder-icon">🗂️</div>
+            <h3>Your Word Vault</h3>
+            <p class="text-muted">Words you've completed will collect here — one row per word, with meaning, audio, and bookmarking.</p>
+            <p class="text-muted vault-placeholder-note">Coming once the new lesson flow is wired up.</p>
+        </div>
+    </div>
+
+    <!-- Profile Section -->
+    <div id="profile-section" class="content-section">
+        <div class="vault-placeholder">
+            <div class="vault-placeholder-icon">👤</div>
+            <h3>Your Profile</h3>
+            <p class="text-muted">Streak and overall completion percentage will live here.</p>
+            <p class="text-muted vault-placeholder-note">Coming once the new lesson flow is wired up.</p>
+        </div>
+    </div>
+
+    </div>
+    <!-- /#app -->
+
+    <!-- Bottom Footer Navigation -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
+        <button class="bottom-nav-btn active" data-tab="learn" onclick="switchTab('learn')" aria-label="Learn">
+            <span class="bottom-nav-icon">📖</span>
+            <span class="bottom-nav-label">Learn</span>
+        </button>
+        <button class="bottom-nav-btn" data-tab="game" onclick="switchTab('game')" aria-label="Game">
+            <span class="bottom-nav-icon">🎮</span>
+            <span class="bottom-nav-label">Game</span>
+        </button>
+        <button class="bottom-nav-btn" data-tab="vault" onclick="switchTab('vault')" aria-label="Vault">
+            <span class="bottom-nav-icon">🗂️</span>
+            <span class="bottom-nav-label">Vault</span>
+        </button>
+        <button class="bottom-nav-btn" data-tab="profile" onclick="switchTab('profile')" aria-label="Profile">
+            <span class="bottom-nav-icon">👤</span>
+            <span class="bottom-nav-label">Profile</span>
+        </button>
+    </nav>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  // Register service worker for offline support + installability
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch((err) => {
+        console.warn('Service worker registration failed:', err);
+      });
+    });
+  }
+</script>
+</body>
+</html>
